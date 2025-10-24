@@ -150,7 +150,7 @@
       {
         patient: patient,
         accessor: accessor,
-        access-timestamp: block-height,
+        access-timestamp: stacks-block-height,
         purpose: purpose,
         status: status,
         party-type: party-type,
@@ -212,7 +212,7 @@
       {
         verified: true,
         credential-type: credential-type,
-        verified-at: block-height,
+        verified-at: stacks-block-height,
         access-count: u0
       }
     )
@@ -230,7 +230,7 @@
         verified: true,
         institution-name: name,
         ethics-approval: ethics-approved,
-        verified-at: block-height,
+        verified-at: stacks-block-height,
         studies-count: u0
       }
     )
@@ -247,7 +247,7 @@
       {
         insurer: tx-sender,
         patient: patient,
-        request-date: block-height,
+        request-date: stacks-block-height,
         claim-number: claim-number,
         approved: false,
         reviewed-at: u0
@@ -263,7 +263,7 @@
     (asserts! (is-eq tx-sender (get patient request)) ERR_UNAUTHORIZED)
     (map-set insurance-requests
       { request-id: request-id }
-      (merge request { approved: true, reviewed-at: block-height })
+      (merge request { approved: true, reviewed-at: stacks-block-height })
     )
     (ok true)
   )
@@ -282,7 +282,7 @@
       {
         patient: patient,
         suspicious-accessor: suspicious-accessor,
-        alert-timestamp: block-height,
+        alert-timestamp: stacks-block-height,
         alert-reason: reason,
         severity: severity,
         investigated: false
@@ -329,7 +329,7 @@
       { patient: patient, accessor: tx-sender }
       {
         total-compensation: (+ (get total-compensation current) amount),
-        last-payment: block-height,
+        last-payment: stacks-block-height,
         payment-count: (+ (get payment-count current) u1),
         data-usage-count: (+ (get data-usage-count current) u1)
       }
@@ -343,7 +343,7 @@
   (begin
     (map-set notification-records
       { patient: patient, log-id: log-id }
-      { notified: true, notification-timestamp: block-height }
+      { notified: true, notification-timestamp: stacks-block-height }
     )
     (ok true)
   )
@@ -438,7 +438,7 @@
       { patient: patient, accessor: accessor }
       {
         access-count: new-count,
-        last-access: block-height,
+        last-access: stacks-block-height,
         flagged: (get flagged pattern)
       }
     )

@@ -83,7 +83,7 @@
   (let
     (
       (consent-id (+ (var-get consent-counter) u1))
-      (current-block block-height)
+      (current-block stacks-block-height)
       (expiry-block (+ current-block duration))
     )
     (asserts! (> duration u0) ERR_INVALID_PARAMS)
@@ -131,7 +131,7 @@
     ;; Record withdrawal
     (map-set withdrawal-records
       { consent-id: consent-id }
-      { withdrawn-at: block-height, reason: reason, notified: false }
+      { withdrawn-at: stacks-block-height, reason: reason, notified: false }
     )
     
     (ok true)
@@ -143,7 +143,7 @@
   (begin
     (map-set emergency-authorizations
       { patient: tx-sender, accessor: accessor }
-      { authorized: true, authorized-at: block-height }
+      { authorized: true, authorized-at: stacks-block-height }
     )
     (ok true)
   )
@@ -154,7 +154,7 @@
   (begin
     (map-set emergency-authorizations
       { patient: tx-sender, accessor: accessor }
-      { authorized: false, authorized-at: block-height }
+      { authorized: false, authorized-at: stacks-block-height }
     )
     (ok true)
   )
@@ -168,8 +168,8 @@
       { patient: tx-sender, family-member: family-member }
       {
         access-level: access-level,
-        granted-at: block-height,
-        expires-at: (+ block-height duration)
+        granted-at: stacks-block-height,
+        expires-at: (+ stacks-block-height duration)
       }
     )
     (ok true)
@@ -185,7 +185,7 @@
         consented: true,
         study-id: study-id,
         compensation-amount: compensation,
-        consent-date: block-height
+        consent-date: stacks-block-height
       }
     )
     (ok true)
@@ -209,7 +209,7 @@
     (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
     (map-set authorized-providers
       { provider: provider }
-      { authorized: true, specialty: specialty, verified-at: block-height }
+      { authorized: true, specialty: specialty, verified-at: stacks-block-height }
     )
     (ok true)
   )
@@ -234,7 +234,7 @@
     consent
       (and
         (get is-active consent)
-        (< block-height (get expires-at consent))
+        (< stacks-block-height (get expires-at consent))
       )
     false
   )
@@ -262,7 +262,7 @@
 (define-read-only (has-family-access (patient principal) (family-member principal))
   (match (map-get? family-access { patient: patient, family-member: family-member })
     access
-      (< block-height (get expires-at access))
+      (< stacks-block-height (get expires-at access))
     false
   )
 )
